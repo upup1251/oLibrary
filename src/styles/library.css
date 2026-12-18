@@ -1,0 +1,32 @@
+:root {
+  --sl-font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --sl-color-accent-low: #17382f;
+  --sl-color-accent: #83c8ae;
+  --sl-color-accent-high: #c7ebdb;
+  --sl-content-width: 52rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e5f1eb;
+  --sl-color-accent: #28614d;
+  --sl-color-accent-high: #204b3d;
+  --sl-color-white: #172b24;
+  --sl-color-bg: #fcfdfb;
+  --sl-color-bg-nav: #f2f6f1;
+  --sl-color-bg-sidebar: #f5f7f2;
+  --sl-color-hairline-light: #dae4db;
+  --sl-color-hairline-shade: #dae4db;
+}
+
+.site-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.sl-markdown-content {
+  line-height: 1.8;
+}
+
+#_top {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,86 @@
+---
+const { sidebar } = Astro.locals.starlightRoute;
+type Entry = (typeof sidebar)[number];
+
+function firstDocument(entry: Entry): string | undefined {
+  if (entry.type === 'link') return entry.href;
+
+  for (const child of entry.entries) {
+    const href = firstDocument(child);
+    if (href) return href;
+  }
+}
+
+const sections = sidebar.flatMap((entry) => {
+  const href = firstDocument(entry);
+  return href ? [{ label: entry.label, href }] : [];
+});
+---
+
+<section class="directory not-content" aria-labelledby="directory-title" data-pagefind-ignore>
+  <h2 id="directory-title">文档目录</h2>
+  {sections.length ? (
+    <ul>
+      {sections.map(({ label, href }) => (
+        <li>
+          <a href={href}>
+            <span>{label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>目录为空。把 Markdown 文件放入 <code>src/content/docs/</code> 即可添加文档。</p>
+  )}
+</section>
+
+<style>
+  .directory {
+    margin-block-start: 2.25rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--sl-color-hairline-light);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    min-height: 3.75rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.625rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+  }
+
+  a span[aria-hidden] {
+    color: var(--sl-color-accent-high);
+  }
+</style>
