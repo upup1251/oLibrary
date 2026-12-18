@@ -6,8 +6,8 @@ export default defineConfig({
   base: process.env.SITE_BASE || '/',
   integrations: [
     starlight({
-      title: '文档资料库',
-      description: '按目录浏览和搜索 Markdown 文档。',
+      title: 'oLibrary',
+      description: '',
       favicon: '/favicon.svg',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       pagefind: true,
